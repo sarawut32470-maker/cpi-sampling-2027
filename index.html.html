@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปฏิทินแผนการเก็บตัวอย่าง ม.ค. 2027 | CPI Plantation</title>
+
+    <!-- Google Fonts: Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'sans-serif'],
+                    },
+                    colors: {
+                        cpi: {
+                            green: '#166534',
+                            greenLight: '#15803d',
+                            greenDark: '#14532d',
+                            yellow: '#eab308',
+                            yellowLight: '#facc15',
+                            gold: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- html2canvas CDN for PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(22, 101, 52, 0.3);
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(250, 204, 21, 0.3);
+        }
+
+        .event-dimmed {
+            opacity: 0.18;
+            filter: grayscale(60%);
+            transform: scale(0.97);
+        }
+        .event-highlighted {
+            box-shadow: 0 0 0 2px #eab308;
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 8mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #export-area {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+            .calendar-cell {
+                min-height: 76px !important;
+            }
+            .dark body, .dark #export-area, .dark .bg-slate-800, .dark .bg-slate-900 {
+                background-color: #ffffff !important;
+                color: #111827 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen pb-14">
+
+    <!-- Top Action Bar -->
+    <div class="no-print sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cpi-green to-cpi-greenLight flex items-center justify-center text-cpi-yellowLight font-extrabold text-sm shadow-sm border border-cpi-yellow/40">
+                    CPI
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-cpi-green dark:text-cpi-yellowLight leading-tight">CPI Plantation</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">ระบบตั้งและแก้ไขแผนการเก็บตัวอย่าง</div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openPlanModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    <span>+ เพิ่มแผน / ตั้งแผนใหม่</span>
+                </button>
+
+                <button id="btn-export-png" onclick="exportToPNG()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cpi-green hover:bg-cpi-greenLight text-white shadow-sm transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4 text-cpi-yellowLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span class="hidden sm:inline">บันทึกรูปภาพ (PNG)</span>
+                    <span class="sm:hidden">PNG</span>
+                </button>
+
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-sm transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span class="hidden sm:inline">พิมพ์ / PDF</span>
+                    <span class="sm:hidden">PDF</span>
+                </button>
+
+                <button onclick="openResetModal()" title="รีเซ็ตแผนเริ่มต้น" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                </button>
+
+                <button id="btn-theme-toggle" onclick="toggleTheme()" title="สลับโหมดสว่าง / มืด" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-cpi-yellowLight transition cursor-pointer">
+                    <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+
+        <!-- Filter & View Bar -->
+        <div class="no-print mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">กรองตามสวน:</span>
+                <div id="filter-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">มุมมอง:</span>
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <button id="view-grid" onclick="setView('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-cpi-green dark:text-cpi-yellowLight shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>ตารางปฏิทิน</span>
+                    </button>
+                    <button id="view-agenda" onclick="setView('agenda')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                        <span>รายการตามวันที่</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exportable Area -->
+        <div id="export-area" class="bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
+
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-cpi-greenDark via-cpi-green to-cpi-greenLight text-white p-5 sm:p-6 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-cpi-yellow/15 blur-2xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cpi-yellow via-cpi-yellowLight to-amber-400"></div>
+
+                <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-cpi-yellowLight text-xs font-semibold mb-2">
+                            <span>🌿 CPI Plantation</span>
+                            <span>•</span>
+                            <span>แผนการเก็บตัวอย่างรายเดือน</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
+                            แผนการเก็บตัวอย่าง ประจำเดือนมกราคม 2027 <span class="text-cpi-yellowLight font-bold">(พ.ศ. 2570)</span>
+                        </h1>
+                        <p class="text-emerald-100 text-xs sm:text-sm mt-1">
+                            คลิกที่วันเพื่อดู แก้ไข ลบ หรือเพิ่มแผนงาน • ข้อมูลบันทึกลงเบราว์เซอร์อัตโนมัติ
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4 sm:p-6 space-y-6">
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cpi-green text-cpi-yellowLight flex items-center justify-center text-lg font-bold shrink-0 shadow-sm">🧪</div>
+                        <div>
+                            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">รวมตัวอย่างทั้งหมด</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-cpi-green dark:text-emerald-400"><span id="kpi-total-samples">104</span> <span class="text-xs font-semibold">ตัวอย่าง</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/50 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cpi-yellow text-slate-900 flex items-center justify-center text-lg font-bold shrink-0 shadow-sm">🌴</div>
+                        <div>
+                            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">จำนวนสวนทั้งหมด</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-amber-700 dark:text-cpi-yellowLight">5 <span class="text-xs font-semibold">สวน (CPI1–5)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 dark:bg-slate-700 text-white flex items-center justify-center text-lg font-bold shrink-0 shadow-sm">📅</div>
+                        <div>
+                            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">วันเก็บตัวอย่าง</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white"><span id="kpi-workdays">12</span> <span class="text-xs font-semibold">วัน</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg font-bold shrink-0 shadow-sm">⚡</div>
+                        <div>
+                            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">เฉลี่ยต่อวันทำงาน</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-teal-700 dark:text-teal-400"><span id="kpi-avg">8.7</span> <span class="text-xs font-semibold">ตย./วัน</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div id="calendar-grid-container" class="print-break-inside-avoid">
+                    <div class="overflow-x-auto pb-1">
+                        <div class="min-w-[680px]">
+                            <div class="grid grid-cols-7 gap-1.5 mb-1.5">
+                                <div class="text-center py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm border border-rose-200/70 dark:border-rose-900/50">อา.</div>
+                                <div class="text-center py-2 rounded-xl bg-cpi-green/10 dark:bg-cpi-green/30 text-cpi-green dark:text-emerald-200 font-bold text-xs sm:text-sm border border-cpi-green/20">จ.</div>
+                                <div class="text-center py-2 rounded-xl bg-cpi-green/10 dark:bg-cpi-green/30 text-cpi-green dark:text-emerald-200 font-bold text-xs sm:text-sm border border-cpi-green/20">อ.</div>
+                                <div class="text-center py-2 rounded-xl bg-cpi-green/10 dark:bg-cpi-green/30 text-cpi-green dark:text-emerald-200 font-bold text-xs sm:text-sm border border-cpi-green/20">พ.</div>
+                                <div class="text-center py-2 rounded-xl bg-cpi-green/10 dark:bg-cpi-green/30 text-cpi-green dark:text-emerald-200 font-bold text-xs sm:text-sm border border-cpi-green/20">พฤ.</div>
+                                <div class="text-center py-2 rounded-xl bg-cpi-green/10 dark:bg-cpi-green/30 text-cpi-green dark:text-emerald-200 font-bold text-xs sm:text-sm border border-cpi-green/20">ศ.</div>
+                                <div class="text-center py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 font-bold text-xs sm:text-sm border border-amber-200/70 dark:border-amber-900/50">ส.</div>
+                            </div>
+                            <div id="calendar-days" class="grid grid-cols-7 gap-1.5"></div>
+                        </div>
+                    </div>
+                    <p class="no-print text-[11px] text-slate-400 dark:text-slate-500 mt-2 text-right">
+                        💡 คลิกที่ช่องวันที่เพื่อดูรายละเอียด แก้ไขแผน หรือเพิ่มรายการใหม่ในวันนั้น
+                    </p>
+                </div>
+
+                <!-- Agenda List -->
+                <div id="agenda-list-container" class="hidden space-y-2.5"></div>
+
+                <!-- Summary Table (Single Current Plan) -->
+                <div class="print-break-inside-avoid pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <h2 class="text-sm sm:text-base font-bold text-cpi-green dark:text-cpi-yellowLight flex items-center gap-2">
+                            <span>📋 ตารางสรุปรายสวน (คำนวณจากแผนปัจจุบัน)</span>
+                        </h2>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">คลิกแถวเพื่อกรองตามสวน</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-cpi-green text-white dark:bg-cpi-greenDark">
+                                    <th class="py-2.5 px-3 font-semibold">สวน</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">จำนวนตัวอย่าง</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">วันเก็บ (วัน)</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ใส่ปุ๋ยวันสุดท้าย</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">เริ่มเก็บได้</th>
+                                    <th class="py-2.5 px-3 font-semibold">ช่วงวันที่เก็บในแผน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summary-table-body" class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 dark:text-slate-500 pt-1">
+                    <div>ปฏิทินแผนการเก็บตัวอย่าง มกราคม 2027 (พ.ศ. 2570) • CPI Plantation</div>
+                    <div id="export-timestamp"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Day Detail & Edit Modal -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'day-modal')">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="bg-gradient-to-r from-cpi-green to-cpi-greenLight text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <div class="text-xs text-cpi-yellowLight font-semibold">จัดการแผนประจำวัน</div>
+                    <h3 id="modal-date-title" class="text-lg font-bold">วันจันทร์ที่ 4 มกราคม 2027</h3>
+                </div>
+                <button onclick="closeModal('day-modal')" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <button id="modal-add-btn" onclick="openPlanModal(currentModalDay)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                    <span>+ เพิ่มแผนในวันนี้</span>
+                </button>
+                <button onclick="closeModal('day-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition cursor-pointer">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add / Edit Plan Modal -->
+    <div id="plan-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'plan-modal')">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="bg-gradient-to-r from-cpi-green to-cpi-greenLight text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <div class="text-xs text-cpi-yellowLight font-semibold">ตั้งแผน / แก้ไขรายการ</div>
+                    <h3 id="plan-modal-title" class="text-lg font-bold">เพิ่มแผนการเก็บตัวอย่าง</h3>
+                </div>
+                <button onclick="closeModal('plan-modal')" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="plan-form" onsubmit="savePlanForm(event)" class="p-5 space-y-3.5 text-sm">
+                <input type="hidden" id="plan-id">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">วันที่ (ม.ค. 2027)</label>
+                        <select id="plan-day" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2">
+                            <!-- 1..31 -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">ประเภทรายการ</label>
+                        <select id="plan-type" onchange="toggleFarmField()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2">
+                            <option value="sampling">เก็บตัวอย่าง</option>
+                            <option value="eligible">ครบกำหนดเริ่มเก็บได้</option>
+                            <option value="holiday">วันหยุด</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="plan-farm-group" class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">สวน</label>
+                        <select id="plan-farm" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2">
+                            <option value="CPI1">CPI1</option>
+                            <option value="CPI2">CPI2</option>
+                            <option value="CPI3">CPI3</option>
+                            <option value="CPI4">CPI4</option>
+                            <option value="CPI5">CPI5</option>
+                        </select>
+                    </div>
+                    <div id="plan-samples-group">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">จำนวนตัวอย่าง</label>
+                        <input id="plan-samples" type="number" min="0" max="500" value="7" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">หัวข้อสั้น (แสดงบนปฏิทิน)</label>
+                    <input id="plan-label" type="text" required placeholder="เช่น CPI2 (7 ตย.)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">รายละเอียด / หมายเหตุ</label>
+                    <textarea id="plan-detail" rows="2" placeholder="ระบุแปลง ย่อย จุดเก็บ หรือหมายเหตุเพิ่มเติม" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-2">
+                    <button type="button" id="plan-delete-btn" onclick="deleteCurrentPlan()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
+                        ลบรายการ
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeModal('plan-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition cursor-pointer">
+                            ยกเลิก
+                        </button>
+                        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cpi-green hover:bg-cpi-greenLight text-white transition cursor-pointer">
+                            บันทึกแผน
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reset Confirm Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'reset-modal')">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-5 space-y-4">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">รีเซ็ตแผนเป็นค่าเริ่มต้น?</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                การแก้ไขและรายการที่เพิ่มเองในเบราว์เซอร์จะถูกแทนที่ด้วยชุดข้อมูลเริ่มต้นของเดือนมกราคม 2027
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 cursor-pointer">ยกเลิก</button>
+                <button onclick="resetToDefaultPlans()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">ยืนยันรีเซ็ต</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl border border-cpi-yellow/40 flex items-center gap-2.5 text-sm font-medium">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">บันทึกข้อมูลเรียบร้อย</span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'cpi_plantation_jan2027_plans_v1';
+
+        const FARMS = {
+            CPI1: { id: 'CPI1', name: 'CPI1', lastFert: '15/12/2026', eligibleDate: '15/1/2027', colorSoft: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-800', dotColor: '#e11d48' },
+            CPI2: { id: 'CPI2', name: 'CPI2', lastFert: '30/11/2026', eligibleDate: '4/1/2027', colorSoft: 'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950/70 dark:text-blue-200 dark:border-blue-800', dotColor: '#2563eb' },
+            CPI3: { id: 'CPI3', name: 'CPI3', lastFert: '27/11/2026', eligibleDate: '4/1/2027', colorSoft: 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-950/70 dark:text-orange-200 dark:border-orange-800', dotColor: '#f97316' },
+            CPI4: { id: 'CPI4', name: 'CPI4', lastFert: '3/12/2026', eligibleDate: '3/1/2027', colorSoft: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-800', dotColor: '#f59e0b' },
+            CPI5: { id: 'CPI5', name: 'CPI5', lastFert: '14/12/2026', eligibleDate: '14/1/2027', colorSoft: 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/70 dark:text-purple-200 dark:border-purple-800', dotColor: '#9333ea' }
+        };
+
+        const DEFAULT_PLANS = [
+            { id: 'p-1', day: 1, type: 'holiday', farm: '', samples: 0, label: 'วันขึ้นปีใหม่', detail: 'วันหยุดนักขัตฤกษ์' },
+            { id: 'p-2', day: 3, type: 'eligible', farm: 'CPI4', samples: 0, label: 'CPI4 เริ่มเก็บได้', detail: 'ครบกำหนด 1 เดือน (ใส่ปุ๋ย 3/12/2026)' },
+            { id: 'p-3', day: 4, type: 'eligible', farm: 'CPI2', samples: 0, label: 'CPI2, CPI3 เริ่มเก็บได้', detail: 'ครบกำหนด 1 เดือน' },
+            { id: 'p-4', day: 4, type: 'sampling', farm: 'CPI2', samples: 7, label: 'CPI2 (7 ตย.)', detail: 'เก็บวันที่ 1/3' },
+            { id: 'p-5', day: 4, type: 'sampling', farm: 'CPI3', samples: 7, label: 'CPI3 (7 ตย.)', detail: 'เก็บวันที่ 1/3' },
+            { id: 'p-6', day: 5, type: 'sampling', farm: 'CPI2', samples: 7, label: 'CPI2 (7 ตย.)', detail: 'เก็บวันที่ 2/3' },
+            { id: 'p-7', day: 5, type: 'sampling', farm: 'CPI3', samples: 7, label: 'CPI3 (7 ตย.)', detail: 'เก็บวันที่ 2/3' },
+            { id: 'p-8', day: 6, type: 'sampling', farm: 'CPI2', samples: 6, label: 'CPI2 (6 ตย.)', detail: 'เก็บวันที่ 3/3' },
+            { id: 'p-9', day: 6, type: 'sampling', farm: 'CPI3', samples: 7, label: 'CPI3 (7 ตย.)', detail: 'เก็บวันที่ 3/3' },
+            { id: 'p-10', day: 8, type: 'sampling', farm: 'CPI4', samples: 7, label: 'CPI4 (7 ตย.)', detail: 'เก็บวันที่ 1/2' },
+            { id: 'p-11', day: 9, type: 'sampling', farm: 7 ? 'CPI4' : 'CPI4', samples: 6, label: 'CPI4 (6 ตย.)', detail: 'เก็บวันที่ 2/2' },
+            { id: 'p-12', day: 14, type: 'eligible', farm: 'CPI5', samples: 0, label: 'CPI5 เริ่มเก็บได้', detail: 'ครบกำหนด 1 เดือน (ใส่ปุ๋ย 14/12/2026)' },
+            { id: 'p-13', day: 15, type: 'eligible', farm: 'CPI1', samples: 0, label: 'CPI1 เริ่มเก็บได้', detail: 'ครบกำหนด 1 เดือน (ใส่ปุ๋ย 15/12/2026)' },
+            { id: 'p-14', day: 15, type: 'sampling', farm: 'CPI5', samples: 5, label: 'CPI5 (5 ตย.)', detail: 'เก็บวันที่ 1/2' },
+            { id: 'p-15', day: 16, type: 'sampling', farm: 'CPI5', samples: 4, label: 'CPI5 (4 ตย.)', detail: 'เก็บวันที่ 2/2' },
+            { id: 'p-16', day: 18, type: 'sampling', farm: 'CPI1', samples: 8, label: 'CPI1 (8 ตย.)', detail: 'เก็บวันที่ 1/5' },
+            { id: 'p-17', day: 19, type: 'sampling', farm: 'CPI1', samples: 8, label: 'CPI1 (8 ตย.)', detail: 'เก็บวันที่ 2/5' },
+            { id: 'p-18', day: 20, type: 'sampling', farm: 'CPI1', samples: 8, label: 'CPI1 (8 ตย.)', detail: 'เก็บวันที่ 3/5' },
+            { id: 'p-19', day: 21, type: 'sampling', farm: 'CPI1', samples: 8, label: 'CPI1 (8 ตย.)', detail: 'เก็บวันที่ 4/5' },
+            { id: 'p-20', day: 22, type: 'sampling', farm: 'CPI1', samples: 9, label: 'CPI1 (9 ตย.)', detail: 'เก็บวันที่ 5/5' }
+        ];
+
+        const THAI_WEEKDAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+
+        let plans = loadPlans();
+        let state = { view: 'grid', filterFarm: 'ALL' };
+        let currentModalDay = 1;
+
+        function loadPlans() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return structuredClone(DEFAULT_PLANS);
+        }
+
+        function savePlans() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const daySelect = document.getElementById('plan-day');
+            daySelect.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1} ม.ค. 2027</option>`).join('');
+
+            const now = new Date();
+            document.getElementById('export-timestamp').textContent =
+                `อัปเดตล่าสุด: ${now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' })}`;
+
+            renderFilterPills();
+            renderAll();
+        });
+
+        function setView(view) {
+            state.view = view;
+            const btnGrid = document.getElementById('view-grid');
+            const btnAgenda = document.getElementById('view-agenda');
+            const gridContainer = document.getElementById('calendar-grid-container');
+            const agendaContainer = document.getElementById('agenda-list-container');
+
+            if (view === 'grid') {
+                btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-cpi-green dark:text-cpi-yellowLight shadow-sm';
+                btnAgenda.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-300';
+                gridContainer.classList.remove('hidden');
+                agendaContainer.classList.add('hidden');
+            } else {
+                btnAgenda.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-cpi-green dark:text-cpi-yellowLight shadow-sm';
+                btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-300';
+                gridContainer.classList.add('hidden');
+                agendaContainer.classList.remove('hidden');
+            }
+        }
+
+        function setFilter(farmId) {
+            state.filterFarm = farmId;
+            renderFilterPills();
+            renderAll();
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+        }
+
+        function getFarmSampleTotal(farmId) {
+            return plans
+                .filter(p => p.type === 'sampling' && p.farm === farmId)
+                .reduce((sum, p) => sum + (Number(p.samples) || 0), 0);
+        }
+
+        function renderFilterPills() {
+            const container = document.getElementById('filter-pills');
+            const totalAll = plans
+                .filter(p => p.type === 'sampling')
+                .reduce((sum, p) => sum + (Number(p.samples) || 0), 0);
+
+            const pills = [
+                { id: 'ALL', label: `ทั้งหมด (${totalAll} ตย.)`, dot: null },
+                ...Object.values(FARMS).map(f => ({
+                    id: f.id,
+                    label: `${f.name} (${getFarmSampleTotal(f.id)} ตย.)`,
+                    dot: f.dotColor
+                }))
+            ];
+
+            container.innerHTML = pills.map(p => {
+                const active = state.filterFarm === p.id;
+                const cls = active
+                    ? 'bg-cpi-green text-white border-cpi-green shadow-sm ring-2 ring-cpi-yellow/60'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cpi-green/50';
+                const dot = p.dot ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${p.dot}"></span>` : '';
+                return `<button onclick="setFilter('${p.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${cls}">${dot}<span>${p.label}</span></button>`;
+            }).join('');
+        }
+
+        function getEventBadgeStyle(ev) {
+            if (ev.type === 'holiday') return 'bg-rose-100 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60';
+            if (ev.type === 'eligible') return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60';
+            if (ev.farm && FARMS[ev.farm]) return FARMS[ev.farm].colorSoft + ' font-semibold';
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+
+        function getFilterClass(ev) {
+            if (state.filterFarm === 'ALL') return '';
+            if (ev.farm === state.filterFarm) return 'event-highlighted';
+            return 'event-dimmed';
+        }
+
+        function renderAll() {
+            renderFilterPills();
+            updateKPIs();
+            renderCalendarGrid();
+            renderAgendaList();
+            renderSummaryTable();
+        }
+
+        function updateKPIs() {
+            const samplingPlans = plans.filter(p => p.type === 'sampling');
+            const totalSamples = samplingPlans.reduce((sum, p) => sum + (Number(p.samples) || 0), 0);
+            const workdays = new Set(samplingPlans.map(p => p.day)).size;
+            const avg = workdays > 0 ? (totalSamples / workdays).toFixed(1) : '0.0';
+
+            document.getElementById('kpi-total-samples').textContent = totalSamples;
+            document.getElementById('kpi-workdays').textContent = workdays;
+            document.getElementById('kpi-avg').textContent = avg;
+        }
+
+        function renderCalendarGrid() {
+            const container = document.getElementById('calendar-days');
+            const startDayOfWeek = 5; // Jan 1, 2027 = Friday
+            const totalDays = 31;
+            let html = '';
+
+            for (let i = 0; i < startDayOfWeek; i++) {
+                html += `<div class="rounded-2xl bg-slate-50/60 dark:bg-slate-800/20 border border-dashed border-slate-200/70 dark:border-slate-800/50 min-h-[104px]"></div>`;
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const dow = (startDayOfWeek + day - 1) % 7;
+                const dayEvents = plans.filter(p => p.day === day);
+                const totalSamplesDay = dayEvents
+                    .filter(e => e.type === 'sampling')
+                    .reduce((sum, e) => sum + (Number(e.samples) || 0), 0);
+
+                let cellBg = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800';
+                if (dow === 0) cellBg = 'bg-rose-50/30 dark:bg-rose-950/10 border-rose-100 dark:border-rose-900/30';
+                else if (dow === 6) cellBg = 'bg-amber-50/25 dark:bg-amber-950/10 border-amber-100/80 dark:border-amber-900/30';
+
+                const dayNumColor = dow === 0
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : dow === 6 ? 'text-amber-700 dark:text-amber-400' : 'text-slate-700 dark:text-slate-200';
+
+                const eventsHtml = dayEvents.map(ev => {
+                    const prefix = ev.type === 'eligible' ? '🟢 ' : ev.type === 'holiday' ? '🎉 ' : '';
+                    return `<div class="px-1.5 py-1 rounded-lg border text-[11px] leading-tight truncate transition-all duration-200 ${getEventBadgeStyle(ev)} ${getFilterClass(ev)}">${prefix}${ev.label}</div>`;
+                }).join('');
+
+                html += `
+                    <div onclick="openDayModal(${day})" class="calendar-cell group rounded-2xl border p-2 min-h-[104px] flex flex-col justify-between transition-all cursor-pointer hover:border-cpi-green dark:hover:border-cpi-yellowLight hover:shadow-md ${cellBg}">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-sm font-bold ${dayNumColor} group-hover:text-cpi-green dark:group-hover:text-cpi-yellowLight">${day}</span>
+                                ${totalSamplesDay > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cpi-green/10 dark:bg-cpi-yellow/20 text-cpi-green dark:text-cpi-yellowLight">${totalSamplesDay} ตย.</span>` : ''}
+                            </div>
+                            <div class="space-y-1">${eventsHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const remaining = 42 - (startDayOfWeek + totalDays);
+            for (let i = 0; i < remaining; i++) {
+                html += `<div class="rounded-2xl bg-slate-50/60 dark:bg-slate-800/20 border border-dashed border-slate-200/70 dark:border-slate-800/50 min-h-[104px]"></div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderAgendaList() {
+            const container = document.getElementById('agenda-list-container');
+            const startDayOfWeek = 5;
+            let html = '';
+
+            for (let day = 1; day <= 31; day++) {
+                const dayEvents = plans.filter(p => p.day === day);
+                if (!dayEvents.length) continue;
+
+                const filtered = state.filterFarm === 'ALL'
+                    ? dayEvents
+                    : dayEvents.filter(e => e.farm === state.filterFarm);
+                if (!filtered.length) continue;
+
+                const dow = THAI_WEEKDAYS[(startDayOfWeek + day - 1) % 7];
+                const totalSamplesDay = filtered
+                    .filter(e => e.type === 'sampling')
+                    .reduce((sum, e) => sum + (Number(e.samples) || 0), 0);
+
+                html += `
+                    <div onclick="openDayModal(${day})" class="bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 cursor-pointer transition">
+                        <div class="flex items-center gap-3 sm:w-44 shrink-0">
+                            <div class="w-11 h-11 rounded-xl bg-cpi-green text-cpi-yellowLight flex flex-col items-center justify-center font-extrabold shadow-sm">
+                                <span class="text-base leading-none">${day}</span>
+                                <span class="text-[10px] font-normal text-emerald-100">ม.ค.</span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold">วัน${dow}</div>
+                                <div class="text-xs text-cpi-green dark:text-cpi-yellowLight">${totalSamplesDay > 0 ? `รวม ${totalSamplesDay} ตัวอย่าง` : '2027'}</div>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex flex-wrap gap-2">
+                            ${filtered.map(ev => {
+                                const prefix = ev.type === 'eligible' ? '🟢 ' : ev.type === 'holiday' ? '🎉 ' : '';
+                                return `<div class="px-3 py-1.5 rounded-xl border text-xs ${getEventBadgeStyle(ev)}"><span class="font-bold">${prefix}${ev.label}</span>${ev.detail ? `<span class="opacity-80 ml-1">— ${ev.detail}</span>` : ''}</div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html || `<div class="text-center py-8 text-slate-400 text-sm">ไม่พบรายการสำหรับสวนที่เลือก</div>`;
+        }
+
+        function renderSummaryTable() {
+            const tbody = document.getElementById('summary-table-body');
+            tbody.innerHTML = Object.values(FARMS).map(f => {
+                const farmPlans = plans.filter(p => p.type === 'sampling' && p.farm === f.id).sort((a, b) => a.day - b.day);
+                const total = farmPlans.reduce((sum, p) => sum + (Number(p.samples) || 0), 0);
+                const days = [...new Set(farmPlans.map(p => p.day))];
+                const rangeText = days.length
+                    ? (days.length === 1 ? `${days[0]} ม.ค. 2027` : `${days[0]}–${days[days.length - 1]} ม.ค. 2027`)
+                    : '-';
+                const selected = state.filterFarm === f.id;
+
+                return `
+                    <tr onclick="setFilter('${selected ? 'ALL' : f.id}')" class="cursor-pointer transition ${selected ? 'bg-emerald-50/80 dark:bg-emerald-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+                        <td class="py-2.5 px-3 font-bold whitespace-nowrap"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background:${f.dotColor}"></span>${f.name}</span></td>
+                        <td class="py-2.5 px-3 text-center font-bold text-cpi-green dark:text-cpi-yellowLight">${total}</td>
+                        <td class="py-2.5 px-3 text-center">${days.length}</td>
+                        <td class="py-2.5 px-3 text-center">${f.lastFert}</td>
+                        <td class="py-2.5 px-3 text-center text-emerald-700 dark:text-emerald-400">${f.eligibleDate}</td>
+                        <td class="py-2.5 px-3 font-medium">${rangeText}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openDayModal(day) {
+            currentModalDay = day;
+            const dow = THAI_WEEKDAYS[(5 + day - 1) % 7];
+            const dayPlans = plans.filter(p => p.day === day);
+            document.getElementById('modal-date-title').textContent = `วัน${dow}ที่ ${day} มกราคม 2027 (พ.ศ. 2570)`;
+            const body = document.getElementById('modal-body');
+
+            if (!dayPlans.length) {
+                body.innerHTML = `<div class="text-center py-6 text-slate-400 text-sm">ยังไม่มีแผนในวันนี้ กดปุ่ม "+ เพิ่มแผนในวันนี้" เพื่อตั้งแผน</div>`;
+            } else {
+                body.innerHTML = dayPlans.map(ev => {
+                    const prefix = ev.type === 'eligible' ? '🟢 ' : ev.type === 'holiday' ? '🎉 ' : '';
+                    return `
+                        <div class="p-3.5 rounded-2xl border ${getEventBadgeStyle(ev)} flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-sm">${prefix}${ev.label}${ev.type === 'sampling' ? ` <span class="text-xs font-normal">(${ev.samples || 0} ตย.)</span>` : ''}</div>
+                                ${ev.detail ? `<p class="text-xs opacity-90 mt-1">${ev.detail}</p>` : ''}
+                            </div>
+                            <button onclick="openEditPlanModal('${ev.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/85 hover:bg-white text-slate-800 border border-slate-300/60 cursor-pointer">
+                                แก้ไข
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('day-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openPlanModal(defaultDay = null) {
+            document.getElementById('plan-id').value = '';
+            document.getElementById('plan-modal-title').textContent = 'เพิ่มแผนการเก็บตัวอย่าง';
+            document.getElementById('plan-day').value = defaultDay || currentModalDay || 1;
+            document.getElementById('plan-type').value = 'sampling';
+            document.getElementById('plan-farm').value = 'CPI1';
+            document.getElementById('plan-samples').value = 7;
+            document.getElementById('plan-label').value = '';
+            document.getElementById('plan-detail').value = '';
+            document.getElementById('plan-delete-btn').classList.add('hidden');
+            toggleFarmField();
+
+            const modal = document.getElementById('plan-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditPlanModal(id) {
+            const ev = plans.find(p => p.id === id);
+            if (!ev) return;
+
+            document.getElementById('plan-id').value = ev.id;
+            document.getElementById('plan-modal-title').textContent = 'แก้ไขแผนการเก็บตัวอย่าง';
+            document.getElementById('plan-day').value = ev.day;
+            document.getElementById('plan-type').value = ev.type;
+            document.getElementById('plan-farm').value = ev.farm || 'CPI1';
+            document.getElementById('plan-samples').value = ev.samples || 0;
+            document.getElementById('plan-label').value = ev.label;
+            document.getElementById('plan-detail').value = ev.detail || '';
+            document.getElementById('plan-delete-btn').classList.remove('hidden');
+            toggleFarmField();
+
+            const modal = document.getElementById('plan-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function toggleFarmField() {
+            const type = document.getElementById('plan-type').value;
+            const farmGroup = document.getElementById('plan-farm-group');
+            const samplesGroup = document.getElementById('plan-samples-group');
+
+            if (type === 'holiday') {
+                farmGroup.classList.add('hidden');
+            } else {
+                farmGroup.classList.remove('hidden');
+                samplesGroup.classList.toggle('hidden', type !== 'sampling');
+            }
+        }
+
+        function savePlanForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('plan-id').value;
+            const day = Number(document.getElementById('plan-day').value);
+            const type = document.getElementById('plan-type').value;
+            const farm = type === 'holiday' ? '' : document.getElementById('plan-farm').value;
+            const samples = type === 'sampling' ? Math.max(0, Number(document.getElementById('plan-samples').value) || 0) : 0;
+            const label = document.getElementById('plan-label').value.trim();
+            const detail = document.getElementById('plan-detail').value.trim();
+
+            if (id) {
+                const idx = plans.findIndex(p => p.id === id);
+                if (idx !== -1) plans[idx] = { id, day, type, farm, samples, label, detail };
+                showToast('✅', 'อัปเดตแผนเรียบร้อยแล้ว');
+            } else {
+                plans.push({ id: 'p-' + Date.now(), day, type, farm, samples, label, detail });
+                showToast('✅', 'เพิ่มแผนใหม่เรียบร้อยแล้ว');
+            }
+
+            savePlans();
+            renderAll();
+            closeModal('plan-modal');
+            if (!document.getElementById('day-modal').classList.contains('hidden')) {
+                openDayModal(currentModalDay);
+            }
+        }
+
+        function deleteCurrentPlan() {
+            const id = document.getElementById('plan-id').value;
+            if (!id) return;
+            plans = plans.filter(p => p.id !== id);
+            savePlans();
+            renderAll();
+            closeModal('plan-modal');
+            if (!document.getElementById('day-modal').classList.contains('hidden')) {
+                openDayModal(currentModalDay);
+            }
+            showToast('🗑️', 'ลบรายการเรียบร้อยแล้ว');
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function resetToDefaultPlans() {
+            plans = structuredClone(DEFAULT_PLANS);
+            savePlans();
+            renderAll();
+            closeModal('reset-modal');
+            showToast('🔄', 'รีเซ็ตแผนเป็นค่าเริ่มต้นแล้ว');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        async function exportToPNG() {
+            const btn = document.getElementById('btn-export-png');
+            const originalHTML = btn.innerHTML;
+            const exportArea = document.getElementById('export-area');
+            const prevView = state.view;
+            if (prevView !== 'grid') setView('grid');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> <span>กำลังสร้างรูปภาพ...</span>`;
+                await new Promise(r => setTimeout(r, 150));
+
+                const isDark = document.documentElement.classList.contains('dark');
+                const canvas = await html2canvas(exportArea, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
+                    logging: false
+                });
+
+                const link = document.createElement('a');
+                link.download = 'ปฏิทินเก็บตัวอย่าง_CPI_Plantation_มค2027.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('✅', 'บันทึกรูปภาพ PNG เรียบร้อย');
+            } catch (err) {
+                showToast('⚠️', 'ไม่สามารถสร้างรูปภาพได้ กรุณาลองพิมพ์ PDF แทน');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                if (prevView !== 'grid') setView(prevView);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(icon, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
